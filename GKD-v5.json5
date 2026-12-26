@@ -1,0 +1,226 @@
+// GKD v5：全应用安全模式。全局兜底组默认禁用，实测后按需启用。
+{
+  "id": 2026122001,
+  "name": "个人广告跳过订阅（全应用安全模式）",
+  "version": 5,
+  "author": "Custom",
+  "updateUrl": "https://raw.githubusercontent.com/821960200-ai/GKD-Subscription/main/GKD-v5.json5",
+  "checkUpdateUrl": "https://raw.githubusercontent.com/821960200-ai/GKD-Subscription/main/GKD-v5.json5",
+  "supportUri": "https://github.com/821960200-ai/GKD-Subscription",
+  "categories": [],
+  "globalGroups": [
+    {
+      "key": 0,
+      "name": "全应用-明确跳过按钮（谨慎启用）",
+      "desc": "安全候选规则：默认禁用。仅匹配屏幕上明确显示的“跳过”或“Skip”，不匹配关闭、确认、允许、购买等按钮。由于全局规则无法仅凭文本确认当前页面一定是广告，需逐应用实测后再启用。",
+      "enable": false,
+      "matchRoot": true,
+      "matchTime": 12000,
+      "actionMaximum": 1,
+      "resetMatch": "app",
+      "actionCd": 1500,
+      "rules": [
+        {
+          "key": 0,
+          "name": "精确匹配中文跳过",
+          "matches": "[text='跳过'][visibleToUser=true]",
+          "action": "click"
+        },
+        {
+          "key": 1,
+          "name": "精确匹配英文 Skip",
+          "matches": "[text='Skip'][visibleToUser=true]",
+          "action": "click"
+        }
+      ]
+    }
+  ],
+  "apps": [
+    {
+      "id": "com.ddyc.lotterytool",
+      "name": "彩虹多多",
+      "groups": [
+        {
+          "key": 0,
+          "name": "开屏广告-倒计时跳过",
+          "desc": "保留 v4 原有专属规则。countTimeProgressView 选择器来自已有快照；文本兜底仅匹配明确的跳过倒计时。",
+          "enable": true,
+          "matchRoot": true,
+          "matchTime": 15000,
+          "actionMaximum": 2,
+          "resetMatch": "app",
+          "actionCd": 1200,
+          "rules": [
+            {
+              "key": 0,
+              "name": "点击开屏倒计时控件",
+              "fastQuery": true,
+              "activityIds": [
+                ".module.startup.StartupActivity"
+              ],
+              "matches": "[vid='countTimeProgressView']",
+              "action": "click",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/23573036"
+              ]
+            },
+            {
+              "key": 1,
+              "name": "跳过数字文本兜底",
+              "matches": "[text~='^跳过 ?[0-9]{1,2}$'][visibleToUser=true]",
+              "action": "click"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com.ss.android.ugc.aweme",
+      "name": "抖音",
+      "groups": [
+        {
+          "key": 0,
+          "name": "开屏广告-跳过",
+          "desc": "保留 v4 原有专属规则。仅点击可见且文本明确为“跳过”、跳过倒计时或“Skip”的节点；没有对应版本设备快照，需实机验证。",
+          "enable": true,
+          "matchRoot": true,
+          "matchTime": 15000,
+          "actionMaximum": 2,
+          "resetMatch": "app",
+          "actionCd": 1200,
+          "rules": [
+            {
+              "key": 0,
+              "name": "点击明确的跳过按钮",
+              "action": "click",
+              "matches": "[text='跳过'][visibleToUser=true]"
+            },
+            {
+              "key": 1,
+              "name": "点击跳过倒计时",
+              "action": "click",
+              "matches": "[text~='^跳过 ?[0-9]{1,2}$'][visibleToUser=true]"
+            },
+            {
+              "key": 2,
+              "name": "点击英文 Skip 按钮",
+              "action": "click",
+              "matches": "[text='Skip'][visibleToUser=true]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com.smile.gifmaker",
+      "name": "快手",
+      "groups": [
+        {
+          "key": 0,
+          "name": "开屏广告-跳过",
+          "desc": "保留 v4 原有专属规则。仅点击可见且文本明确为“跳过”、跳过倒计时或“Skip”的节点；没有对应版本设备快照，需实机验证。",
+          "enable": true,
+          "matchRoot": true,
+          "matchTime": 15000,
+          "actionMaximum": 2,
+          "resetMatch": "app",
+          "actionCd": 1200,
+          "rules": [
+            {
+              "key": 0,
+              "name": "点击明确的跳过按钮",
+              "action": "click",
+              "matches": "[text='跳过'][visibleToUser=true]"
+            },
+            {
+              "key": 1,
+              "name": "点击跳过倒计时",
+              "action": "click",
+              "matches": "[text~='^跳过 ?[0-9]{1,2}$'][visibleToUser=true]"
+            },
+            {
+              "key": 2,
+              "name": "点击英文 Skip 按钮",
+              "action": "click",
+              "matches": "[text='Skip'][visibleToUser=true]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com.ss.android.article.news",
+      "name": "今日头条",
+      "groups": [
+        {
+          "key": 0,
+          "name": "开屏广告-跳过",
+          "desc": "保留 v4 原有专属规则。仅点击可见且文本明确为“跳过”、跳过倒计时或“Skip”的节点；没有对应版本设备快照，需实机验证。",
+          "enable": true,
+          "matchRoot": true,
+          "matchTime": 15000,
+          "actionMaximum": 2,
+          "resetMatch": "app",
+          "actionCd": 1200,
+          "rules": [
+            {
+              "key": 0,
+              "name": "点击明确的跳过按钮",
+              "action": "click",
+              "matches": "[text='跳过'][visibleToUser=true]"
+            },
+            {
+              "key": 1,
+              "name": "点击跳过倒计时",
+              "action": "click",
+              "matches": "[text~='^跳过 ?[0-9]{1,2}$'][visibleToUser=true]"
+            },
+            {
+              "key": 2,
+              "name": "点击英文 Skip 按钮",
+              "action": "click",
+              "matches": "[text='Skip'][visibleToUser=true]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com.dragon.read",
+      "name": "番茄免费小说",
+      "groups": [
+        {
+          "key": 0,
+          "name": "开屏广告-跳过",
+          "desc": "保留 v4 原有专属规则。仅点击可见且文本明确为“跳过”、跳过倒计时或“Skip”的节点；没有对应版本设备快照，需实机验证。",
+          "enable": true,
+          "matchRoot": true,
+          "matchTime": 15000,
+          "actionMaximum": 2,
+          "resetMatch": "app",
+          "actionCd": 1200,
+          "rules": [
+            {
+              "key": 0,
+              "name": "点击明确的跳过按钮",
+              "action": "click",
+              "matches": "[text='跳过'][visibleToUser=true]"
+            },
+            {
+              "key": 1,
+              "name": "点击跳过倒计时",
+              "action": "click",
+              "matches": "[text~='^跳过 ?[0-9]{1,2}$'][visibleToUser=true]"
+            },
+            {
+              "key": 2,
+              "name": "点击英文 Skip 按钮",
+              "action": "click",
+              "matches": "[text='Skip'][visibleToUser=true]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
